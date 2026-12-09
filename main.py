@@ -34,6 +34,10 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(entry)
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != entry:
+        raise SystemExit("entry.txt does not match the validated entry")
     print(path)
 
 
